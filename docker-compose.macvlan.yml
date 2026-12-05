@@ -1,0 +1,27 @@
+services:
+  portal-high-bitrate:
+    image: rabbitspec/portal-high-bitrate:latest
+    container_name: Portal-High-Bitrate
+    restart: unless-stopped
+    privileged: true
+    sysctls:
+      net.ipv4.ip_forward: "0"
+      net.ipv4.conf.all.send_redirects: "0"
+    networks:
+      lan_macvlan:
+        ipv4_address: 192.168.1.248
+    environment:
+      TZ: Asia/Shanghai
+      WEB_PORT: "2333"
+    volumes:
+      - ./data:/data
+
+networks:
+  lan_macvlan:
+    driver: macvlan
+    driver_opts:
+      parent: eth0
+    ipam:
+      config:
+        - subnet: 192.168.1.0/24
+          gateway: 192.168.1.1

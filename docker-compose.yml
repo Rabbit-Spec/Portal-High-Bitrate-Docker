@@ -1,0 +1,12 @@
+services:
+  portal-high-bitrate:
+    image: rabbitspec/portal-high-bitrate:latest
+    container_name: Portal-High-Bitrate
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    environment:
+      TZ: Asia/Shanghai
+      WEB_PORT: "2333"
+    volumes:
+      - ./data:/data

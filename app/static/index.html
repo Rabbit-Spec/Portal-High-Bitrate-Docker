@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#eef3fb" media="(prefers-color-scheme: light)" id="metaThemeLight" />
+  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)" id="metaThemeDark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Portal High Bitrate</title>
+  <link rel="icon" type="image/png" href="/favicon-light.png" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" href="/favicon-dark.png" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <style>
+    :root {
+      --bg-base: #eef3fb;
+      --bg-glow: radial-gradient(ellipse 90% 55% at 50% 0%, rgba(37, 99, 235, 0.08) 0%, rgba(238, 243, 251, 0) 70%);
+      --page-pad: clamp(16px, 2.8vmin, 32px);
+      --card: rgba(255, 255, 255, 0.92);
+      --card-border: rgba(15, 23, 42, 0.09);
+      --card-shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+      --text: #151e2e;
+      --sec-text: #334155;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --surface: #f4f7fc;
+      --surface-border: rgba(15, 23, 42, 0.10);
+      --row-border: rgba(15, 23, 42, 0.07);
+      --btn-bg: rgba(15, 23, 42, 0.045);
+      --btn-hover: rgba(15, 23, 42, 0.09);
+      --btn-border: rgba(15, 23, 42, 0.12);
+      --pill-bg: rgba(37, 99, 235, 0.10);
+      --pill-text: #1d4ed8;
+      --pill-border: rgba(37, 99, 235, 0.22);
+      --rate-selected-bg: rgba(37, 99, 235, 0.10);
+      --green: #16a34a;
+      --blue: #2563eb;
+      --amber: #d97706;
+      --red: #dc2626;
+      --badge-idle-bg: rgba(100, 116, 139, 0.10);
+      --badge-idle-border: rgba(100, 116, 139, 0.24);
+      --badge-idle-text: #64748b;
+      --badge-active-bg: rgba(22, 163, 74, 0.12);
+      --badge-active-border: rgba(22, 163, 74, 0.30);
+      --badge-active-text: #15803d;
+      --badge-watch-bg: rgba(37, 99, 235, 0.12);
+      --badge-watch-border: rgba(37, 99, 235, 0.30);
+      --badge-watch-text: #1d4ed8;
+      --badge-warn-bg: rgba(217, 119, 6, 0.12);
+      --badge-warn-border: rgba(217, 119, 6, 0.30);
+      --badge-warn-text: #b45309;
+      --badge-err-bg: rgba(220, 38, 38, 0.12);
+      --badge-err-border: rgba(220, 38, 38, 0.30);
+      --badge-err-text: #b91c1c;
+      --btn-danger-bg: rgba(220, 38, 38, 0.10);
+      --btn-danger-hover: rgba(220, 38, 38, 0.18);
+      --btn-danger-border: rgba(220, 38, 38, 0.30);
+      --btn-danger-text: #dc2626;
+      --dev-item-bg: #ffffff;
+      --log-bg: #f4f6fa;
+      --log-border: rgba(15, 23, 42, 0.10);
+      --log-text: #1e293b;
+      --log-ok: #15803d;
+      --log-warn: #b45309;
+      --log-err: #dc2626;
+      --log-dbg: #64748b;
+      --toast-bg: #1e293b;
+      --toast-text: #ffffff;
+      --icon-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-base: #0b1020;
+        --bg-glow: radial-gradient(ellipse 90% 55% at 50% 0%, rgba(47, 124, 246, 0.18) 0%, rgba(11, 16, 32, 0) 70%);
+        --card: rgba(20, 28, 48, 0.84);
+        --card-border: rgba(120, 155, 255, 0.16);
+        --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+        --text: #eef3ff;
+        --sec-text: #c9d7f8;
+        --muted: #93a3c7;
+        --accent: #2f7cf6;
+        --accent-hover: #4b90ff;
+        --surface: rgba(12, 18, 34, 0.78);
+        --surface-border: rgba(255, 255, 255, 0.11);
+        --row-border: rgba(255, 255, 255, 0.06);
+        --btn-bg: rgba(255, 255, 255, 0.06);
+        --btn-hover: rgba(255, 255, 255, 0.12);
+        --btn-border: rgba(255, 255, 255, 0.12);
+        --pill-bg: rgba(47, 124, 246, 0.20);
+        --pill-text: #7cb3ff;
+        --pill-border: rgba(47, 124, 246, 0.35);
+        --rate-selected-bg: rgba(47, 124, 246, 0.20);
+        --green: #1fd080;
+        --blue: #2f7cf6;
+        --amber: #f5a623;
+        --red: #ff5b6b;
+        --badge-idle-bg: rgba(147, 163, 199, 0.14);
+        --badge-idle-border: rgba(147, 163, 199, 0.28);
+        --badge-idle-text: #93a3c7;
+        --badge-active-bg: rgba(31, 208, 128, 0.14);
+        --badge-active-border: rgba(31, 208, 128, 0.38);
+        --badge-active-text: #7bf2b8;
+        --badge-watch-bg: rgba(47, 124, 246, 0.16);
+        --badge-watch-border: rgba(47, 124, 246, 0.40);
+        --badge-watch-text: #90beff;
+        --badge-warn-bg: rgba(245, 166, 35, 0.15);
+        --badge-warn-border: rgba(245, 166, 35, 0.38);
+        --badge-warn-text: #ffd082;
+        --badge-err-bg: rgba(255, 91, 107, 0.15);
+        --badge-err-border: rgba(255, 91, 107, 0.38);
+        --badge-err-text: #ffa0aa;
+        --btn-danger-bg: rgba(255, 91, 107, 0.18);
+        --btn-danger-hover: rgba(255, 91, 107, 0.28);
+        --btn-danger-border: rgba(255, 91, 107, 0.42);
+        --btn-danger-text: #ff9aa5;
+        --dev-item-bg: rgba(255, 255, 255, 0.03);
+        --log-bg: #060913;
+        --log-border: rgba(255, 255, 255, 0.09);
+        --log-text: #c7d4f2;
+        --log-ok: #5ce8a4;
+        --log-warn: #ffca6b;
+        --log-err: #ff7c89;
+        --log-dbg: #7c8db5;
+        --toast-bg: #1a2747;
+        --toast-text: #ffffff;
+        --icon-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      background-color: var(--bg-base);
+      min-height: 100%;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-base);
+      background-image: var(--bg-glow);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-top: max(var(--page-pad), env(safe-area-inset-top));
+      padding-bottom: max(var(--page-pad), env(safe-area-inset-bottom));
+      padding-left: max(var(--page-pad), env(safe-area-inset-left));
+      padding-right: max(var(--page-pad), env(safe-area-inset-right));
+      line-height: 1.5;
+    }
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      backdrop-filter: blur(16px);
+      box-shadow: var(--card-shadow);
+    }
+    .card-panel {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .app-icon-wrap { flex-shrink: 0; display: block; }
+    .app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--card-border);
+      box-shadow: var(--icon-shadow);
+    }
+    .title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.2px; }
+    .ver-pill {
+      font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+      background: var(--pill-bg); color: var(--pill-text); border: 1px solid var(--pill-border);
+    }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .status-cluster { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .status-badge,
+    .header-pill-btn {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .status-badge {
+      background: var(--badge-idle-bg);
+      border: 1px solid var(--badge-idle-border);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+    .state-active .dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .state-active { background: var(--badge-active-bg); border-color: var(--badge-active-border); color: var(--badge-active-text); }
+    .state-watch .dot { background: var(--blue); box-shadow: 0 0 8px var(--blue); }
+    .state-watch { background: var(--badge-watch-bg); border-color: var(--badge-watch-border); color: var(--badge-watch-text); }
+    .state-warn .dot { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .state-warn { background: var(--badge-warn-bg); border-color: var(--badge-warn-border); color: var(--badge-warn-text); }
+    .state-err .dot { background: var(--red); box-shadow: 0 0 8px var(--red); }
+    .state-err { background: var(--badge-err-bg); border-color: var(--badge-err-border); color: var(--badge-err-text); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+    @media (max-width: 840px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .sec-title {
+      font-size: 14px; font-weight: 600; color: var(--sec-text);
+      margin-bottom: 14px; min-height: 30px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .field-label { font-size: 12px; color: var(--muted); font-weight: 500; margin-bottom: 6px; display: block; }
+
+    .bitrate-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .rate-card {
+      background: var(--surface); border: 1px solid var(--surface-border);
+      border-radius: 11px; padding: 10px 10px; cursor: pointer; transition: all 0.15s ease;
+      text-align: center;
+    }
+    .rate-card:hover { border-color: var(--accent); }
+    .rate-card.selected {
+      background: var(--rate-selected-bg); border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+      color: var(--accent);
+    }
+    .rate-card .r-num { font-size: 14px; font-weight: 700; }
+    .rate-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 7px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .btn {
+      border: 1px solid var(--btn-border); background: var(--btn-bg);
+      color: var(--text); padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:hover { background: var(--btn-hover); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-danger { background: var(--btn-danger-bg); border-color: var(--btn-danger-border); color: var(--btn-danger-text); }
+    .btn-danger:hover { background: var(--btn-danger-hover); }
+    .btn-sm { padding: 5px 11px; font-size: 12px; border-radius: 8px; height: 28px; }
+    .header-pill-btn { padding: 0 14px; border-radius: 999px; font-size: 13px; height: 32px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .field input, .field select {
+      background: var(--surface); border: 1px solid var(--surface-border);
+      border-radius: 9px; padding: 8px 11px; color: var(--text); font-size: 13px; outline: none; height: 36px;
+    }
+    .field input:focus, .field select:focus { border-color: var(--accent); }
+    .iface-wrap { margin-top: auto; }
+
+    .dev-section { display: flex; flex-direction: column; flex: 1; min-height: 0; margin-top: 2px; }
+    .dev-fixed-box {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .dev-item {
+      background: var(--dev-item-bg);
+      border: 1px solid var(--row-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 1;
+      min-height: 50px;
+      flex-wrap: wrap;
+    }
+    .dev-info { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .dev-name { font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .dev-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--sec-text);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .dev-sep { color: var(--muted); opacity: 0.65; }
+    .dev-mac-muted {
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .tag {
+      font-size: 11px; padding: 1px 7px; border-radius: 6px; font-weight: 600;
+      background: var(--badge-watch-bg); color: var(--badge-watch-text);
+      white-space: nowrap;
+    }
+    .tag-ps5 { background: var(--badge-active-bg); color: var(--badge-active-text); }
+    .tag-standby { background: var(--badge-warn-bg); color: var(--badge-warn-text); }
+    .tag-muted { background: var(--badge-idle-bg); color: var(--badge-idle-text); }
+
+    .log-box {
+      background: var(--log-bg); border: 1px solid var(--log-border); border-radius: 12px;
+      padding: 12px 14px; height: 236px; overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.58; color: var(--log-text);
+    }
+    .log-line { white-space: pre-wrap; word-break: break-all; }
+    .log-ok { color: var(--log-ok); }
+    .log-warn { color: var(--log-warn); }
+    .log-err { color: var(--log-err); }
+    .log-dbg { color: var(--log-dbg); }
+    .progress-wrap { height: 4px; background: var(--row-border); border-radius: 999px; overflow: hidden; margin-top: 12px; display: none; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); width: 0%; transition: width 0.35s linear; }
+    .toast {
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      right: max(20px, env(safe-area-inset-right));
+      background: var(--toast-bg);
+      border: 1px solid var(--accent);
+      color: var(--toast-text);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: none;
+      z-index: 50;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div class="brand">
+          <picture class="app-icon-wrap">
+            <source media="(prefers-color-scheme: dark)" srcset="/static/icon-dark.png" />
+            <img class="app-icon" src="/static/icon-light.png" alt="Portal High Bitrate" />
+          </picture>
+          <div>
+            <div class="title-row">
+              <h1>Portal High Bitrate</h1>
+              <span class="ver-pill" id="verPill">v-</span>
+            </div>
+            <div class="sub" id="subtitleText"></div>
+          </div>
+        </div>
+        <div class="status-cluster">
+          <button class="btn header-pill-btn" id="langBtn" onclick="toggleLang()">EN</button>
+          <div class="status-badge" id="statusBadge">
+            <span class="dot"></span>
+            <span id="badgeText">...</span>
+          </div>
+          <button class="btn header-pill-btn btn-primary" id="mainActionBtn" onclick="toggleRunState()">启动</button>
+        </div>
+      </div>
+      <div class="progress-wrap" id="countdownWrap">
+        <div class="progress-bar" id="countdownBar"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-panel">
+        <div class="sec-title">
+          <span data-i18n="secSettings">运行设置</span>
+          <span style="font-size:12px;color:var(--muted)" id="activeIfaceHint"></span>
+        </div>
+
+        <span class="field-label" data-i18n="lblBitrate">目标码率</span>
+        <div class="bitrate-grid" id="bitrateGrid">
+          <div class="rate-card bitrate-card" data-rate="65M" onclick="selectBitrate('65M')">
+            <div class="r-num">65 Mbps</div>
+          </div>
+          <div class="rate-card bitrate-card selected" data-rate="100M" onclick="selectBitrate('100M')">
+            <div class="r-num">100 Mbps</div>
+          </div>
+          <div class="rate-card bitrate-card" data-rate="200M" onclick="selectBitrate('200M')">
+            <div class="r-num">200 Mbps</div>
+          </div>
+        </div>
+        <div class="rate-note" data-i18n="rateNote">所选为码率上限，实际码率随画面复杂度动态调节。</div>
+
+        <span class="field-label" data-i18n="lblRelayMode">运行模式</span>
+        <div class="mode-grid" id="relayModeGrid">
+          <div class="rate-card mode-card selected" data-mode="direct" onclick="selectRelayMode('direct')">
+            <div class="r-num" data-i18n="modeDirect">直连模式</div>
+          </div>
+          <div class="rate-card mode-card" data-mode="compat" onclick="selectRelayMode('compat')">
+            <div class="r-num" data-i18n="modeCompat">兼容模式</div>
+          </div>
+        </div>
+        <div class="rate-note" id="relayModeDesc"></div>
+
+        <div class="field iface-wrap">
+          <label data-i18n="lblIface">监听网卡</label>
+          <select id="ifaceSelect" onchange="saveNetworkConfig()"></select>
+        </div>
+      </div>
+
+      <div class="card card-panel">
+        <div class="sec-title">
+          <span data-i18n="secDevices">设备配置</span>
+          <button class="btn btn-sm btn-primary" id="saveBtn" onclick="saveNetworkConfig()" data-i18n="btnSave">保存配置</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>PS5 IP</label>
+            <input type="text" id="ps5IPInput" placeholder="192.168.1.10" />
+          </div>
+          <div class="field">
+            <label>PS Portal IP</label>
+            <input type="text" id="portalIPInput" placeholder="192.168.1.25" />
+          </div>
+        </div>
+
+        <div class="dev-section">
+          <span class="field-label" data-i18n="lblBoundDevs">设备信息</span>
+          <div class="dev-fixed-box" id="deviceList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">
+        <span data-i18n="secLogs">运行日志</span>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <label style="font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="checkbox" id="debugToggle" onchange="toggleDebug(this.checked)" />
+            <span data-i18n="lblDebug">Debug 日志</span>
+          </label>
+          <button class="btn btn-sm" onclick="copyLogs()" data-i18n="btnCopy">复制</button>
+          <button class="btn btn-sm" onclick="downloadLogs()" data-i18n="btnDownload">下载</button>
+          <button class="btn btn-sm" onclick="clearLogs()" data-i18n="btnClear">清空</button>
+        </div>
+      </div>
+      <div class="log-box" id="logBox"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function syncThemeColorMeta() {
+      const mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+      function applyMeta() {
+        const dark = !!(mq && mq.matches);
+        let dyn = document.getElementById("metaThemeActive");
+        if (!dyn) {
+          dyn = document.createElement("meta");
+          dyn.id = "metaThemeActive";
+          dyn.name = "theme-color";
+          document.head.appendChild(dyn);
+        }
+        dyn.content = dark ? "#0b1020" : "#eef3fb";
+      }
+      applyMeta();
+      if (mq && mq.addEventListener) mq.addEventListener("change", applyMeta);
+    })();
+
+    const I18N = {
+      zh: {
+        connecting: "正在连接后台服务...",
+        loading: "加载中",
+        langSwitch: "EN",
+        secSettings: "运行设置",
+        lblBitrate: "目标码率",
+        rateNote: "所选为码率上限，实际码率随画面复杂度动态调节。",
+        lblRelayMode: "运行模式",
+        modeDirect: "直连模式",
+        modeCompat: "兼容模式",
+        modeDescDirect: "连接后画面由 PS5 直连 Portal，无中转开销，推荐优先使用。",
+        modeDescCompat: "由容器代转串流会话，适用于直连模式无法握手的路由器。",
+        lblIface: "监听网卡",
+        secDevices: "设备配置",
+        btnSave: "保存配置",
+        lblBoundDevs: "设备信息",
+        secLogs: "运行日志",
+        lblDebug: "Debug 日志",
+        btnCopy: "复制",
+        btnDownload: "下载",
+        btnClear: "清空",
+        btnStart: "启动",
+        btnStop: "停止",
+        autoOpt: (iface) => `自动 (${iface})`,
+        tagUnset: "未配置",
+        tagResolving: "识别中",
+        tagStandby: "待机",
+        tagOnline: "在线",
+        tagStreaming: "串流中",
+        tagReady: "已识别",
+        tagPendingWake: "待唤醒",
+        ipNotSet: "未配置 IP",
+        macResolving: "正在获取 MAC...",
+        macPendingWake: "待唤醒自动获取",
+        tokenPrompt: "请输入访问令牌 (WEB_TOKEN)：",
+        toastRate: (r) => `目标码率: ${r}`,
+        toastMode: (m) => `运行模式: ${m === "compat" ? "兼容模式" : "直连模式"}`,
+        toastStarted: "已启动",
+        toastStartErr: "启动失败",
+        toastStopped: "已停止",
+        toastDebugOn: "已开启 Debug 日志",
+        toastDebugOff: "已关闭 Debug 日志",
+        toastSaved: "配置已保存",
+        toastInvalidCfg: "配置格式错误",
+        toastCopied: "已复制日志",
+        stNeedsCfg: ["待配置", "请填写并保存 PS5 与 PS Portal 的 IP 地址"],
+        stStarting: (i, m, b) => ["启动中", `网卡 ${i} · ${m === "compat" ? "兼容模式" : "直连模式"} · 目标码率 ${b}`],
+        stCool: (s) => [`冷却中 (${s}s)`, `${s} 秒后恢复待命检测`],
+        stWatching: (i, m, b) => ["自动待命中", `网卡 ${i} · ${m === "compat" ? "兼容模式" : "直连模式"} · 目标码率 ${b}`],
+        stBurst: (s, m, b) => [`握手中 (${s}s)`, `等待连接协商 · ${m === "compat" ? "兼容模式" : "直连模式"} · 目标码率 ${b}`],
+        stActive: (b, m) => [`已生效 · ${b}`, `当前码率 ${b} · ${m === "compat" ? "兼容模式转发中" : "视频流直连"}`],
+        stAlready: (s) => [s > 0 ? `需重连 (${s}s)` : "需重连", "检测到已有串流，断开重连后生效"],
+        stOutLan: (i) => ["网段不匹配", `目标 IP 不在网卡 ${i} 网段内`],
+        stStopping: ["停止中", "正在停止服务"],
+        stError: (e) => ["异常", e || "请检查容器网络权限 (NET_ADMIN / NET_RAW)"],
+        stIdle: (i, m, b) => ["未启动", `网卡 ${i} · ${m === "compat" ? "兼容模式" : "直连模式"} · 目标码率 ${b}`],
+      },
+      en: {
+        connecting: "Connecting to service...",
+        loading: "Loading",
+        langSwitch: "中文",
+        secSettings: "Settings",
+        lblBitrate: "Target Bitrate",
+        rateNote: "Selected value sets the bitrate cap; actual bitrate scales dynamically with scene complexity.",
+        lblRelayMode: "Relay Mode",
+        modeDirect: "Direct Mode",
+        modeCompat: "Compatibility Mode",
+        modeDescDirect: "Video streams directly from PS5 to Portal with zero relay overhead (recommended).",
+        modeDescCompat: "Relays session traffic via container for routers where direct mode cannot connect.",
+        lblIface: "Network Interface",
+        secDevices: "Devices",
+        btnSave: "Save",
+        lblBoundDevs: "Device Info",
+        secLogs: "Logs",
+        lblDebug: "Debug",
+        btnCopy: "Copy",
+        btnDownload: "Download",
+        btnClear: "Clear",
+        btnStart: "Start",
+        btnStop: "Stop",
+        autoOpt: (iface) => `Auto (${iface})`,
+        tagUnset: "Unset",
+        tagResolving: "Resolving",
+        tagStandby: "Standby",
+        tagOnline: "Online",
+        tagStreaming: "Streaming",
+        tagReady: "Ready",
+        tagPendingWake: "Awaiting Wake",
+        ipNotSet: "IP not set",
+        macResolving: "Resolving MAC...",
+        macPendingWake: "Auto-detect on wake",
+        tokenPrompt: "Enter access token (WEB_TOKEN):",
+        toastRate: (r) => `Target bitrate: ${r}`,
+        toastMode: (m) => `Mode: ${m === "compat" ? "Compatibility Mode" : "Direct Mode"}`,
+        toastStarted: "Started",
+        toastStartErr: "Failed to start",
+        toastStopped: "Stopped",
+        toastDebugOn: "Debug logging enabled",
+        toastDebugOff: "Debug logging disabled",
+        toastSaved: "Configuration saved",
+        toastInvalidCfg: "Invalid configuration",
+        toastCopied: "Logs copied",
+        stNeedsCfg: ["Setup Needed", "Enter and save PS5 and PS Portal IP addresses"],
+        stStarting: (i, m, b) => ["Starting", `NIC ${i} · ${m === "compat" ? "Compat" : "Direct"} · Target ${b}`],
+        stCool: (s) => [`Cooldown (${s}s)`, `Resuming standby in ${s}s`],
+        stWatching: (i, m, b) => ["Auto Standby", `NIC ${i} · ${m === "compat" ? "Compat" : "Direct"} · Target ${b}`],
+        stBurst: (s, m, b) => [`Handshake (${s}s)`, `Waiting for negotiation · ${m === "compat" ? "Compat" : "Direct"} · Target ${b}`],
+        stActive: (b, m) => [`Active · ${b}`, `Bitrate ${b} · ${m === "compat" ? "Compatibility relay" : "Direct stream"}`],
+        stAlready: (s) => [s > 0 ? `Reconnect (${s}s)` : "Reconnect", "Existing stream detected; reconnect Portal to apply"],
+        stOutLan: (i) => ["Subnet Mismatch", `Target IP is not on interface ${i}`],
+        stStopping: ["Stopping", "Stopping service"],
+        stError: (e) => ["Error", e || "Check container network permissions (NET_ADMIN / NET_RAW)"],
+        stIdle: (i, m, b) => ["Stopped", `NIC ${i} · ${m === "compat" ? "Compat" : "Direct"} · Target ${b}`],
+      }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    let authToken = urlParams.get("token") || localStorage.getItem("portal_web_token") || "";
+    if (urlParams.get("token")) localStorage.setItem("portal_web_token", authToken);
+
+    let currentLang = localStorage.getItem("portal_ui_lang") || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
+    if (currentLang !== "zh" && currentLang !== "en") currentLang = "zh";
+
+    let currentState = null;
+    let statusDeadlineListenMs = 0;
+    let statusDeadlineCoolMs = 0;
+    let formDirty = false;
+    const logStore = new Map();
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.zh[key] || key;
+    }
+
+    function stripBitrateNum(v) {
+      return String(v || "100").replace(/mbps$/i, "").replace(/m$/i, "").trim() || "100";
+    }
+
+    function formatLogEntryText(entry, nowMs) {
+      const en = currentLang === "en";
+      const k = entry.key || "raw";
+      const p = entry.params || {};
+      const ts = entry.ts || "";
+
+      if (k === "raw") {
+        const raw = String(p.raw !== undefined ? p.raw : (entry.text || ""));
+        if (raw.startsWith("[DEBUG") || raw.startsWith("[")) return raw;
+        return ts ? `[${ts}] ${raw}` : raw;
+      }
+
+      let rem = 0;
+      let settled = true;
+      let outcome = "";
+      if (entry.timer) {
+        settled = !!entry.timer.settled;
+        outcome = entry.timer.outcome || "";
+        if (!settled && entry._clientDeadlineMs > nowMs) {
+          rem = Math.max(0, Math.ceil((entry._clientDeadlineMs - nowMs) / 1000));
+        } else if (!settled) {
+          settled = true;
+          entry.timer.settled = true;
+        }
+      }
+      const ticking = !settled && rem > 0;
+
+      if (k === "start") {
+        const iface = p.iface || "eth0";
+        const br = stripBitrateNum(p.bitrate);
+        if (en) {
+          const m = p.mode === "compat" ? "Compatibility Mode" : "Direct Mode";
+          return `[${ts}] [Start] NIC ${iface} · ${m} · Target ${br} Mbps`;
+        }
+        const m = p.mode === "compat" ? "兼容模式" : "直连模式";
+        return `[${ts}] [启动] 网卡 ${iface} · ${m} · 目标码率 ${br} Mbps`;
+      }
+      if (k === "standby") {
+        return en ? `[${ts}] [Standby] Waiting for PS Portal to connect` : `[${ts}] [待命] 等待 PS Portal 连接 PS5`;
+      }
+      if (k === "device") {
+        return en
+          ? `[${ts}] [Device] ${p.label || "PS5"} detected (${p.ip || ""} · ${p.mac || ""})`
+          : `[${ts}] [设备] 已识别 ${p.label || "PS5"} (${p.ip || ""} · ${p.mac || ""})`;
+      }
+      if (k === "preflight") {
+        if (ticking) {
+          return en
+            ? `[${ts}] [Connect] Checking PS5 status (${rem}s left)`
+            : `[${ts}] [连接] 正在确认 PS5 在线状态（剩余 ${rem}s）`;
+        }
+        return en ? `[${ts}] [Connect] Checking PS5 status` : `[${ts}] [连接] 正在确认 PS5 在线状态`;
+      }
+      if (k === "preflight_timeout") {
+        return en
+          ? `[${ts}] [Notice] PS5 did not respond, back to standby`
+          : `[${ts}] [提示] PS5 未响应在线检测，返回待命`;
+      }
+      if (k === "handshake") {
+        if (ticking) {
+          return en
+            ? `[${ts}] [Handshake] Negotiating bitrate, connect on Portal (${rem}s left)`
+            : `[${ts}] [握手] 正在协商码率，请在 Portal 点击连接（剩余 ${rem}s）`;
+        }
+        if (outcome === "enhanced") {
+          return en
+            ? `[${ts}] [Handshake] Connection detected, bitrate negotiated`
+            : `[${ts}] [握手] 已检测连接，完成码率协商`;
+        }
+        return en
+          ? `[${ts}] [Handshake] Negotiating bitrate, connect on Portal`
+          : `[${ts}] [握手] 正在协商码率，请在 Portal 点击连接`;
+      }
+      if (k === "active") {
+        const br = stripBitrateNum(p.bitrate);
+        if (en) {
+          const d = p.mode === "compat" ? "Compatibility relay" : "Direct video stream";
+          return `[${ts}] [Active] ${br} Mbps active · ${d}`;
+        }
+        const d = p.mode === "compat" ? "兼容模式转发中" : "画面直连传输中";
+        return `[${ts}] [生效] ${br} Mbps 已生效 · ${d}`;
+      }
+      if (k === "stream_ended") {
+        return en ? `[${ts}] [Auto] Stream ended, back to standby` : `[${ts}] [自动] 串流已结束，返回待命`;
+      }
+      if (k === "ps5_standby") {
+        return en ? `[${ts}] [Auto] PS5 in rest mode, back to standby` : `[${ts}] [自动] PS5 已待机，返回待命`;
+      }
+      if (k === "already_streaming") {
+        if (ticking) {
+          return en
+            ? `[${ts}] [Notice] Existing stream detected, reconnect to apply (${rem}s left)`
+            : `[${ts}] [提示] 检测到已有串流，断开重连后生效（剩余 ${rem}s）`;
+        }
+        return en
+          ? `[${ts}] [Notice] Existing stream detected, reconnect to apply`
+          : `[${ts}] [提示] 检测到已有串流，断开重连后生效`;
+      }
+      if (k === "timeout") {
+        const total = p.total || 20;
+        if (ticking) {
+          return en
+            ? `[${ts}] [Notice] Connection timed out (standby in ${rem}s)`
+            : `[${ts}] [提示] 连接超时未完成协商（${total}s 后恢复待命，剩余 ${rem}s）`;
+        }
+        return en ? `[${ts}] [Notice] Connection timed out` : `[${ts}] [提示] 连接超时未完成协商`;
+      }
+      if (k === "cooldown_done") {
+        return en
+          ? `[${ts}] [Standby] Cooldown finished, waiting for PS Portal`
+          : `[${ts}] [待命] 冷却结束，等待 PS Portal 连接 PS5`;
+      }
+      if (k === "hint_no_data") {
+        return en
+          ? `[${ts}] [Notice] No data from Portal; check AP isolation or switch to Compatibility Mode`
+          : `[${ts}] [提示] 未收到 Portal 数据，请检查路由器 AP 隔离或切换为兼容模式`;
+      }
+      if (k === "hint_ipv6") {
+        return en
+          ? `[${ts}] [Notice] IPv6 stream detected; disable IPv6 on router or PS5`
+          : `[${ts}] [提示] 检测到 IPv6 串流，请在路由器或 PS5 中关闭 IPv6`;
+      }
+      if (k === "hint_firmware") {
+        return en
+          ? `[${ts}] [Notice] Firmware protocol changed; using direct stream`
+          : `[${ts}] [提示] 检测到固件协议变更，已按原版直连放行`;
+      }
+      if (k === "hint_vlan") {
+        return en
+          ? `[${ts}] [Notice] VLAN tag detected; keep devices and container on the same untagged LAN`
+          : `[${ts}] [提示] 检测到 VLAN 标签，请确保设备与容器处于同一网段`;
+      }
+      if (k === "compat_fallback") {
+        return en
+          ? `[${ts}] [Notice] Insufficient ports for Compatibility Mode; switched to Direct Mode`
+          : `[${ts}] [提示] 兼容模式可用端口不足，已切换为直连模式`;
+      }
+      if (k === "ip_changed") {
+        return en
+          ? `[${ts}] [Auto] ${p.label || "PS5"} IP updated to ${p.ip || ""} (was ${p.old_ip || ""})`
+          : `[${ts}] [自动] ${p.label || "PS5"} IP 已更新为 ${p.ip || ""}（原 ${p.old_ip || ""}）`;
+      }
+      if (k === "out_of_lan") {
+        return en
+          ? `[${ts}] [Error] Device IP is not in NIC ${p.iface || "eth0"} subnet`
+          : `[${ts}] [错误] 设备 IP 不在网卡 ${p.iface || "eth0"} 网段内`;
+      }
+      if (k === "err_need_ips") {
+        return en
+          ? `[${ts}] [Notice] Enter valid PS5 and PS Portal IP addresses first`
+          : `[${ts}] [提示] 请先填写有效的 PS5 与 PS Portal IP 地址`;
+      }
+      if (k === "err_same_ip") {
+        return en
+          ? `[${ts}] [Error] PS5 IP and PS Portal IP cannot be identical (${p.ip || ""})`
+          : `[${ts}] [错误] PS5 IP 与 PS Portal IP 不能相同 (${p.ip || ""})`;
+      }
+      if (k === "err_mac_conflict") {
+        return en
+          ? `[${ts}] [Error] MAC address conflict detected; check configured IPs`
+          : `[${ts}] [错误] 检测到设备 MAC 冲突，请检查填写的 IP 地址`;
+      }
+      if (k === "err_perm") {
+        return en
+          ? `[${ts}] [Error] Missing network permissions; grant Privileged or NET_ADMIN / NET_RAW`
+          : `[${ts}] [错误] 缺少网络权限，请为容器开启 Privileged 或 NET_ADMIN / NET_RAW`;
+      }
+      if (k === "err_engine_exit") {
+        return en
+          ? `[${ts}] [Error] Service exited unexpectedly (code ${p.code !== undefined ? p.code : 1})`
+          : `[${ts}] [错误] 后台服务异常退出 (代码 ${p.code !== undefined ? p.code : 1})`;
+      }
+      if (k === "stop") {
+        return en ? `[${ts}] [Stop] Service stopped` : `[${ts}] [停止] 服务已停止`;
+      }
+      return (en && entry.textEn) ? entry.textEn : (entry.text || "");
+    }
+
+    function applyLogLevelClass(div, entry) {
+      div.className = "log-line";
+      const lvl = entry.level || "";
+      if (lvl === "ok") div.classList.add("log-ok");
+      else if (lvl === "warn") div.classList.add("log-warn");
+      else if (lvl === "err") div.classList.add("log-err");
+      else if (lvl === "dbg") div.classList.add("log-dbg");
+    }
+
+    function upsertLogEntry(rawEntry) {
+      if (!rawEntry) return;
+      const entry = typeof rawEntry === "string"
+        ? { seq: Date.now() + Math.random(), key: "raw", params: { raw: rawEntry }, level: rawEntry.startsWith("[DEBUG") ? "dbg" : "info" }
+        : Object.assign({}, rawEntry);
+
+      const nowMs = Date.now();
+      const existing = logStore.get(entry.seq);
+      if (entry.timer && !entry.timer.settled && entry.timer.remaining > 0) {
+        if (existing && existing._clientDeadlineMs > nowMs && !existing.timer?.settled) {
+          const drift = Math.abs((existing._clientDeadlineMs - nowMs) / 1000 - entry.timer.remaining);
+          entry._clientDeadlineMs = drift > 2.0 ? (nowMs + entry.timer.remaining * 1000) : existing._clientDeadlineMs;
+        } else {
+          entry._clientDeadlineMs = nowMs + entry.timer.remaining * 1000;
+        }
+      } else {
+        entry._clientDeadlineMs = 0;
+      }
+
+      const box = document.getElementById("logBox");
+      const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+
+      if (existing && existing._el) {
+        entry._el = existing._el;
+        applyLogLevelClass(entry._el, entry);
+        entry._el.textContent = formatLogEntryText(entry, nowMs);
+        logStore.set(entry.seq, entry);
+        return;
+      }
+
+      const div = document.createElement("div");
+      applyLogLevelClass(div, entry);
+      div.textContent = formatLogEntryText(entry, nowMs);
+      entry._el = div;
+      logStore.set(entry.seq, entry);
+      box.appendChild(div);
+
+      while (box.childNodes.length > 600) {
+        const first = box.firstChild;
+        box.removeChild(first);
+        for (const [k, v] of logStore.entries()) {
+          if (v._el === first) {
+            logStore.delete(k);
+            break;
+          }
+        }
+      }
+      if (nearBottom) box.scrollTop = box.scrollHeight;
+    }
+
+    function refreshAllLogLines(nowMs) {
+      for (const entry of logStore.values()) {
+        if (entry._el) {
+          entry._el.textContent = formatLogEntryText(entry, nowMs);
+        }
+      }
+    }
+
+    function updateRelayModeNote(mode) {
+      const normalized = mode === "compat" ? "compat" : "direct";
+      document.querySelectorAll(".mode-card").forEach(el => {
+        el.classList.toggle("selected", el.dataset.mode === normalized);
+      });
+      document.getElementById("relayModeDesc").textContent =
+        normalized === "compat" ? t("modeDescCompat") : t("modeDescDirect");
+    }
+
+    function applyStaticI18n() {
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+      document.getElementById("langBtn").textContent = t("langSwitch");
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (k) el.textContent = t(k);
+      });
+      const curMode = (currentState && currentState.config && currentState.config.relayMode) || "direct";
+      updateRelayModeNote(curMode);
+      if (!currentState) {
+        document.getElementById("subtitleText").textContent = t("connecting");
+        document.getElementById("badgeText").textContent = t("loading");
+        document.getElementById("mainActionBtn").textContent = t("btnStart");
+        renderConfiguredDevices(null);
+      }
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === "zh" ? "en" : "zh";
+      localStorage.setItem("portal_ui_lang", currentLang);
+      applyStaticI18n();
+      if (currentState) renderStatus(currentState, false);
+      refreshAllLogLines(Date.now());
+    }
+
+    ["ps5IPInput", "portalIPInput"].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener("input", () => { formDirty = true; });
+      el.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          saveNetworkConfig();
+        }
+      });
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
+    }
+
+    async function api(path, method = "GET", body = null) {
+      const headers = {};
+      if (authToken) headers["Authorization"] = "Bearer " + authToken;
+      if (body !== null) headers["Content-Type"] = "application/json";
+      const res = await fetch(path, { method, headers, body: body !== null ? JSON.stringify(body) : null });
+      if (res.status === 401) {
+        const tok = prompt(t("tokenPrompt")) || "";
+        if (tok) {
+          authToken = tok.trim();
+          localStorage.setItem("portal_web_token", authToken);
+          return api(path, method, body);
+        }
+      }
+      return res.json();
+    }
+
+    function collectFormPayload() {
+      return {
+        interface: document.getElementById("ifaceSelect").value || "auto",
+        ps5IP: document.getElementById("ps5IPInput").value.trim(),
+        portalIP: document.getElementById("portalIPInput").value.trim(),
+      };
+    }
+
+    function currentHeaderCountdowns(nowMs) {
+      const remListen = statusDeadlineListenMs > nowMs ? Math.max(0, Math.ceil((statusDeadlineListenMs - nowMs) / 1000)) : 0;
+      const remCool = statusDeadlineCoolMs > nowMs ? Math.max(0, Math.ceil((statusDeadlineCoolMs - nowMs) / 1000)) : 0;
+      return { remListen, remCool };
+    }
+
+    function formatStatusText(st, remListen, remCool) {
+      const dict = I18N[currentLang] || I18N.zh;
+      const cfg = st.config || {};
+      const iface = st.resolvedInterface || "eth0";
+      const btag = cfg.targetBitrate || "100M";
+      const rmode = cfg.relayMode === "compat" ? "compat" : "direct";
+      const activeTag = st.enhancingBitrate || btag;
+      const s = st.engineState;
+
+      if (s === "needsConfiguration") return dict.stNeedsCfg;
+      if (s === "starting") return dict.stStarting(iface, rmode, btag);
+      if (s === "autoWatching") return remCool > 0 ? dict.stCool(remCool) : dict.stWatching(iface, rmode, btag);
+      if (s === "autoBursting") return dict.stBurst(remListen, rmode, btag);
+      if (s === "enhancingActive") return dict.stActive(activeTag, rmode);
+      if (s === "alreadyStreamingHint") return dict.stAlready(remCool);
+      if (s === "suspendedOutOfLAN") return dict.stOutLan(iface);
+      if (s === "stopping") return dict.stStopping;
+      if (s === "error") return dict.stError(st.lastError);
+      return dict.stIdle(iface, rmode, btag);
+    }
+
+    function updateHeaderAndBar(nowMs) {
+      if (!currentState) return;
+      const { remListen, remCool } = currentHeaderCountdowns(nowMs);
+      const [badgeTxt, subTxt] = formatStatusText(currentState, remListen, remCool);
+      document.getElementById("badgeText").textContent = badgeTxt;
+      document.getElementById("subtitleText").textContent = subTxt;
+
+      const wrap = document.getElementById("countdownWrap");
+      const bar = document.getElementById("countdownBar");
+      if (remListen > 0 && currentState.engineState === "autoBursting") {
+        wrap.style.display = "block";
+        bar.style.width = Math.min(100, (remListen / 120) * 100) + "%";
+      } else if (remCool > 0 && (currentState.engineState === "autoWatching" || currentState.engineState === "alreadyStreamingHint")) {
+        const denom = currentState.engineState === "alreadyStreamingHint" ? 10 : 20;
+        wrap.style.display = "block";
+        bar.style.width = Math.min(100, (remCool / denom) * 100) + "%";
+      } else {
+        wrap.style.display = "none";
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function buildDeviceRow(label, ip, mac, tagText, tagCls, resolving) {
+      let metaHtml = "";
+      if (!ip) {
+        metaHtml = `<span class="dev-mac-muted">${escapeHtml(t("ipNotSet"))}</span>`;
+      } else if (mac) {
+        metaHtml = `<span>${escapeHtml(ip)}</span><span class="dev-sep">·</span><span>${escapeHtml(mac)}</span>`;
+      } else {
+        const hint = resolving ? t("macResolving") : t("macPendingWake");
+        metaHtml = `<span>${escapeHtml(ip)}</span><span class="dev-sep">·</span><span class="dev-mac-muted">${escapeHtml(hint)}</span>`;
+      }
+      return `
+        <div class="dev-item">
+          <div class="dev-info">
+            <span class="dev-name">${escapeHtml(label)}</span>
+            <span class="tag ${tagCls}">${escapeHtml(tagText)}</span>
+          </div>
+          <div class="dev-meta">${metaHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderConfiguredDevices(st) {
+      const box = document.getElementById("deviceList");
+      const cfg = (st && st.config) || {};
+      const devs = (st && st.configuredDevices) || {};
+      const resolving = !!(st && st.isResolving);
+      const isStreaming = st && st.engineState === "enhancingActive";
+
+      const ps5 = devs.ps5 || {};
+      const ps5Label = ps5.label || cfg.ps5Model || "PS5";
+      const ps5IP = ps5.ip !== undefined ? ps5.ip : (cfg.ps5IP || "");
+      const ps5MAC = ps5.mac !== undefined ? ps5.mac : (cfg.ps5MAC || "");
+      let ps5Tag = t("tagUnset");
+      let ps5TagCls = "tag-muted";
+      if (ps5IP) {
+        if (isStreaming) {
+          ps5Tag = t("tagOnline");
+          ps5TagCls = "tag-ps5";
+        } else if (ps5.isStandby === true) {
+          ps5Tag = t("tagStandby");
+          ps5TagCls = "tag-standby";
+        } else if (ps5.isStandby === false) {
+          ps5Tag = t("tagOnline");
+          ps5TagCls = "tag-ps5";
+        } else if (ps5MAC) {
+          ps5Tag = t("tagReady");
+          ps5TagCls = "tag-ps5";
+        } else if (resolving) {
+          ps5Tag = t("tagResolving");
+          ps5TagCls = "";
+        } else {
+          ps5Tag = t("tagPendingWake");
+          ps5TagCls = "tag-standby";
+        }
+      }
+
+      const portal = devs.portal || {};
+      const portalIP = portal.ip !== undefined ? portal.ip : (cfg.portalIP || "");
+      const portalMAC = portal.mac !== undefined ? portal.mac : (cfg.portalMAC || "");
+      let portalTag = t("tagUnset");
+      let portalTagCls = "tag-muted";
+      if (portalIP) {
+        if (isStreaming) {
+          portalTag = t("tagStreaming");
+          portalTagCls = "tag-ps5";
+        } else if (portalMAC) {
+          portalTag = t("tagReady");
+          portalTagCls = "";
+        } else if (resolving) {
+          portalTag = t("tagResolving");
+          portalTagCls = "";
+        } else {
+          portalTag = t("tagPendingWake");
+          portalTagCls = "tag-standby";
+        }
+      }
+
+      box.innerHTML =
+        buildDeviceRow(ps5Label, ps5IP, ps5MAC, ps5Tag, ps5TagCls, resolving) +
+        buildDeviceRow("PS Portal", portalIP, portalMAC, portalTag, portalTagCls, resolving);
+    }
+
+    function renderStatus(st, syncDeadlines = true) {
+      if (!st) return;
+      currentState = st;
+      const nowMs = Date.now();
+
+      if (syncDeadlines) {
+        if (st.listenRemainingSeconds && st.listenRemainingSeconds > 0) {
+          const driftL = Math.abs((statusDeadlineListenMs - nowMs) / 1000 - st.listenRemainingSeconds);
+          if (statusDeadlineListenMs <= nowMs || driftL > 2.0) {
+            statusDeadlineListenMs = nowMs + st.listenRemainingSeconds * 1000;
+          }
+        } else {
+          statusDeadlineListenMs = 0;
+        }
+        if (st.cooldownRemainingSeconds && st.cooldownRemainingSeconds > 0) {
+          const driftC = Math.abs((statusDeadlineCoolMs - nowMs) / 1000 - st.cooldownRemainingSeconds);
+          if (statusDeadlineCoolMs <= nowMs || driftC > 2.0) {
+            statusDeadlineCoolMs = nowMs + st.cooldownRemainingSeconds * 1000;
+          }
+        } else {
+          statusDeadlineCoolMs = 0;
+        }
+      }
+
+      if (st.pluginVersion) {
+        document.getElementById("verPill").textContent = "v" + st.pluginVersion;
+      }
+
+      updateHeaderAndBar(nowMs);
+
+      const badge = document.getElementById("statusBadge");
+      badge.className = "status-badge";
+      if (st.engineState === "enhancingActive") badge.classList.add("state-active");
+      else if (st.engineState === "autoWatching" || st.engineState === "autoBursting" || st.engineState === "starting") badge.classList.add("state-watch");
+      else if (st.engineState === "needsConfiguration" || st.engineState === "alreadyStreamingHint" || st.engineState === "suspendedOutOfLAN") badge.classList.add("state-warn");
+      else if (st.engineState === "error") badge.classList.add("state-err");
+
+      const cfg = st.config || {};
+      document.querySelectorAll(".bitrate-card").forEach(el => {
+        el.classList.toggle("selected", el.dataset.rate === cfg.targetBitrate);
+      });
+      updateRelayModeNote(cfg.relayMode || "direct");
+
+      const activeRun = !!(st.isRunning || cfg.autoWatchEnabled);
+      const mainBtn = document.getElementById("mainActionBtn");
+      if (activeRun) {
+        mainBtn.textContent = t("btnStop");
+        mainBtn.className = "btn header-pill-btn btn-danger";
+      } else {
+        mainBtn.textContent = t("btnStart");
+        mainBtn.className = "btn header-pill-btn btn-primary";
+      }
+
+      document.getElementById("debugToggle").checked = !!cfg.debugModeEnabled;
+
+      const sel = document.getElementById("ifaceSelect");
+      const ifaces = st.activeInterfaces || [];
+      const curVal = cfg.interface || "auto";
+      const wantedOpts = [{ value: "auto", text: I18N[currentLang].autoOpt(st.resolvedInterface || "eth0") }]
+        .concat(ifaces.map(i => ({ value: i.name, text: `${i.name} · ${i.cidr}` })));
+      if (sel.options.length !== wantedOpts.length || Array.from(sel.options).some((o, idx) => o.value !== wantedOpts[idx].value || o.text !== wantedOpts[idx].text)) {
+        sel.innerHTML = "";
+        wantedOpts.forEach(o => {
+          const opt = document.createElement("option");
+          opt.value = o.value;
+          opt.textContent = o.text;
+          sel.appendChild(opt);
+        });
+      }
+      sel.value = wantedOpts.some(o => o.value === curVal) ? curVal : "auto";
+      document.getElementById("activeIfaceHint").textContent = st.resolvedInterface || "-";
+
+      if (!formDirty) {
+        document.getElementById("ps5IPInput").value = cfg.ps5IP || "";
+        document.getElementById("portalIPInput").value = cfg.portalIP || "";
+      }
+
+      renderConfiguredDevices(st);
+    }
+
+    async function selectBitrate(rate) {
+      const res = await api("/api/config", "POST", { targetBitrate: rate });
+      if (res.ok) { renderStatus(res.status); showToast(I18N[currentLang].toastRate(rate)); }
+    }
+
+    async function selectRelayMode(mode) {
+      const normalized = mode === "compat" ? "compat" : "direct";
+      updateRelayModeNote(normalized);
+      const res = await api("/api/config", "POST", { relayMode: normalized });
+      if (res.ok) { renderStatus(res.status); showToast(I18N[currentLang].toastMode(normalized)); }
+    }
+
+    async function startEngine() {
+      const payload = collectFormPayload();
+      const res = await api("/api/start", "POST", payload);
+      if (!res.ok) {
+        if (res.status) renderStatus(res.status);
+        showToast(res.message || t("toastStartErr"));
+        return false;
+      }
+      formDirty = false;
+      renderStatus(res.status);
+      showToast(t("toastStarted"));
+      return true;
+    }
+
+    async function stopEngine() {
+      const res = await api("/api/stop", "POST", {});
+      if (res.ok) {
+        renderStatus(res.status);
+        showToast(t("toastStopped"));
+      }
+    }
+
+    async function toggleRunState() {
+      const activeRun = !!(currentState && (currentState.isRunning || (currentState.config && currentState.config.autoWatchEnabled)));
+      if (activeRun) {
+        await stopEngine();
+      } else {
+        await startEngine();
+      }
+    }
+
+    async function toggleDebug(enabled) {
+      const res = await api("/api/config", "POST", { debugModeEnabled: enabled });
+      if (res.ok) { renderStatus(res.status); showToast(enabled ? t("toastDebugOn") : t("toastDebugOff")); }
+    }
+
+    async function saveNetworkConfig() {
+      const res = await api("/api/config", "POST", collectFormPayload());
+      if (!res.ok) {
+        alert(res.message || t("toastInvalidCfg"));
+        return;
+      }
+      formDirty = false;
+      renderStatus(res.status);
+      showToast(t("toastSaved"));
+    }
+
+    async function clearLogs() {
+      await api("/api/logs/clear", "POST", {});
+      logStore.clear();
+      document.getElementById("logBox").innerHTML = "";
+    }
+
+    function copyLogs() {
+      const txt = Array.from(document.getElementById("logBox").childNodes).map(n => n.textContent).join("\n");
+      navigator.clipboard.writeText(txt).then(() => showToast(t("toastCopied")));
+    }
+
+    function downloadLogs() {
+      const params = new URLSearchParams();
+      if (authToken) params.set("token", authToken);
+      params.set("lang", currentLang);
+      window.open("/api/logs/download?" + params.toString(), "_blank");
+    }
+
+    setInterval(() => {
+      const nowMs = Date.now();
+      if (currentState && (statusDeadlineListenMs > 0 || statusDeadlineCoolMs > 0)) {
+        updateHeaderAndBar(nowMs);
+      }
+      for (const entry of logStore.values()) {
+        if (entry._el && entry.timer && !entry.timer.settled) {
+          entry._el.textContent = formatLogEntryText(entry, nowMs);
+        }
+      }
+    }, 1000);
+
+    async function init() {
+      applyStaticI18n();
+      const initData = await api("/api/status");
+      if (initData && initData.ok) {
+        renderStatus(initData);
+        logStore.clear();
+        const box = document.getElementById("logBox");
+        box.innerHTML = "";
+        (initData.logs || []).forEach(item => upsertLogEntry(item));
+        box.scrollTop = box.scrollHeight;
+      }
+
+      const q = authToken ? `?token=${encodeURIComponent(authToken)}` : "";
+      const es = new EventSource("/api/events" + q);
+      es.addEventListener("status", e => {
+        try { renderStatus(JSON.parse(e.data)); } catch (_) {}
+      });
+      es.addEventListener("log", e => {
+        try { upsertLogEntry(JSON.parse(e.data)); } catch (_) {}
+      });
+      es.addEventListener("log_update", e => {
+        try { upsertLogEntry(JSON.parse(e.data)); } catch (_) {}
+      });
+      es.addEventListener("logs_cleared", () => {
+        logStore.clear();
+        document.getElementById("logBox").innerHTML = "";
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>

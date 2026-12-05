@@ -1,0 +1,19 @@
+{
+  "id": "com.syspulse.plugin.psportal.docker",
+  "upstreamPluginId": "com.syspulse.plugin.psportal",
+  "name": "Portal High Bitrate",
+  "version": "0.0.8",
+  "author": "Rabbit-Spec / atameric",
+  "license": "GPL-3.0",
+  "repo": "https://github.com/atameric/ps5-portal-high-bitrate",
+  "description": "PS Portal 串流码率增强容器，支持 65 / 100 / 200 Mbps 档位切换、直连模式与兼容模式双运行模式及串流结束自动回待命。",
+  "entry": "portal_engine",
+  "defaultConfig": {
+    "targetBitrate": "100M",
+    "relayMode": "direct",
+    "autoWatchEnabled": false,
+    "interface": "auto",
+    "ps5IP": "",
+    "portalIP": ""
+  }
+}
