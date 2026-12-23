@@ -1,0 +1,9 @@
+.DS_Store
+.git
+.gitignore
+dist/
+*.tar
+*.tar.gz
+__pycache__/
+*.pyc
+data/
